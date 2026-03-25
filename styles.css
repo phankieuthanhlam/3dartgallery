@@ -1,0 +1,173 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: #000;
+    color: rgb(255, 255, 255);
+    font-family: Inter, sans-serif;
+    font-feature-settings: "calt", "liga";
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: normal;
+    overflow-x: hidden;
+}
+
+/* Gallery Wrapper - Main Container */
+.gallery-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* Gallery Inner Layer */
+.gallery-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(68, 68, 68);
+    overflow: hidden;
+    cursor: grab;
+}
+
+.gallery-inner:active {
+    cursor: grabbing;
+}
+
+/* Gallery Container - Canvas Wrapper */
+.gallery-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(68, 68, 68);
+    overflow: clip;
+    will-change: transform;
+}
+
+/* Canvas Element */
+.gallery-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0, 0, 0);
+    user-select: none;
+    will-change: transform;
+}
+
+/* Spacer Sections for Content and Scrolling */
+.spacer {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.spacer h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.spacer p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* Individual Spacer Sections */
+.spacer-1 {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+}
+
+.spacer-2 {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+}
+
+.spacer-3 {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+}
+
+.spacer-4 {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .spacer {
+        min-height: auto;
+        padding: 40px 20px;
+    }
+
+    .spacer h2 {
+        font-size: 32px;
+    }
+
+    .spacer p {
+        font-size: 16px;
+    }
+
+    .gallery-canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1438 / 1030;
+    }
+}
+
+@media (max-width: 480px) {
+    .spacer h2 {
+        font-size: 24px;
+    }
+
+    .spacer p {
+        font-size: 14px;
+    }
+}
+
+/* Animation States */
+.animating {
+    will-change: transform, opacity;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
