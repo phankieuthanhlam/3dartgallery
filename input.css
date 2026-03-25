@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply w-full h-full overflow-x-hidden;
+  }
+
+  body {
+    @apply bg-black text-white font-inter text-xs leading-4 font-normal;
+  }
+}
+
+@layer components {
+  /* Gallery Wrapper - Fixed background with canvas */
+  .gallery-wrapper {
+    @apply fixed top-0 left-0 w-full h-screen z-10;
+  }
+
+  /* Gallery Inner Layer */
+  .gallery-inner {
+    @apply absolute top-0 left-0 right-0 bottom-0 bg-gray-600 overflow-hidden cursor-grab active:cursor-grabbing;
+  }
+
+  /* Gallery Container - Canvas Wrapper */
+  .gallery-container {
+    @apply absolute top-0 left-0 right-0 bottom-0 bg-gray-600 overflow-clip;
+  }
+
+  /* Canvas Element */
+  .gallery-canvas {
+    @apply block w-full h-full bg-black user-select-none;
+    will-change: transform;
+  }
+
+  /* Spacer Sections */
+  .spacer {
+    @apply relative z-20 min-h-screen flex flex-col justify-center items-center px-10 py-16 text-center bg-gradient-to-br from-gray-900 to-gray-800 border-t border-white/10;
+  }
+
+  .spacer h2 {
+    @apply text-5xl mb-5 font-bold tracking-tight;
+  }
+
+  .spacer p {
+    @apply text-lg text-white/70 max-w-2xl leading-relaxed;
+  }
+
+  /* Individual Spacer Sections */
+  .spacer-1 {
+    @apply bg-gradient-to-br from-gray-900 to-black;
+  }
+
+  .spacer-2 {
+    @apply bg-gradient-to-br from-gray-800 to-gray-900;
+  }
+
+  .spacer-3 {
+    @apply bg-gradient-to-br from-gray-900 to-gray-800;
+  }
+
+  .spacer-4 {
+    @apply bg-gradient-to-br from-black to-gray-900;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .will-animate {
+    @apply will-change-transform;
+  }
+
+  /* Responsive utilities */
+  @media (max-width: 768px) {
+    .spacer {
+      @apply min-h-auto py-10 px-5;
+    }
+
+    .spacer h2 {
+      @apply text-3xl;
+    }
+
+    .spacer p {
+      @apply text-base;
+    }
+
+    .gallery-canvas {
+      @apply aspect-video;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .spacer h2 {
+      @apply text-2xl;
+    }
+
+    .spacer p {
+      @apply text-sm;
+    }
+  }
+
+  /* Scrollbar styling */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05);
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-white/5;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/20 rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/30;
+  }
+}

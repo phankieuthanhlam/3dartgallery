@@ -1,0 +1,12 @@
+{
+  "name": "gsap-scroll-animation-gallery",
+  "version": "1.0.0",
+  "description": "GSAP scroll animation gallery with Tailwind CSS",
+  "scripts": {
+    "dev": "tailwindcss -i ./input.css -o ./styles.css --watch",
+    "build": "tailwindcss -i ./input.css -o ./styles.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.0"
+  }
+}
